@@ -30,21 +30,21 @@ button.go:disabled{opacity:.5}
 <script>
 var URL_='https://tuvusybvxhtsinismbkt.supabase.co/rest/v1/rpc/abon_qr_checkin', KEY='sb_publishable_el-3f1XyP1aaVqga6jXWnA_41Od5qhI';
 var T={
- ru:{ask:'Ваш телефон',askSub:'Номер, который вы дали залу. Запомним его на этом телефоне.',go:'Отметиться',wait:'Отмечаем…',ok:'Вы отмечены',already:'Уже отмечены сегодня',left:'Осталось занятий: {l} из {t}',unl:'Безлимит до {d}',exp:'Абонемент закончился',expSub:'Продлите абонемент у администратора.',nf:'Номер не найден',nfSub:'Проверьте номер или подойдите к администратору.',old:'QR-код устарел',oldSub:'Отсканируйте код на экране ещё раз.',bad:'Код не распознан',badSub:'Отсканируйте QR-код зала на входе.',net:'Нет связи',netSub:'Проверьте интернет и отсканируйте ещё раз.',other:'Это не мой номер'},
- kk:{ask:'Телефоныңыз',askSub:'Залға берген нөміріңіз. Осы телефонда есте сақтаймыз.',go:'Белгілену',wait:'Белгілеп жатырмыз…',ok:'Белгілендіңіз',already:'Бүгін белгіленгенсіз',left:'Қалған жаттығу: {t} ішінен {l}',unl:'{d} дейін шексіз',exp:'Абонемент бітті',expSub:'Абонементті әкімшіден ұзартыңыз.',nf:'Нөмір табылмады',nfSub:'Нөмірді тексеріңіз немесе әкімшіге барыңыз.',old:'QR-код ескірді',oldSub:'Экрандағы кодты қайта сканерлеңіз.',bad:'Код танылмады',badSub:'Кірудегі зал QR-кодын сканерлеңіз.',net:'Байланыс жоқ',netSub:'Интернетті тексеріп, қайта сканерлеңіз.',other:'Бұл менің нөмірім емес'},
- en:{ask:'Your phone',askSub:'The number you gave the gym. We will remember it on this phone.',go:'Check in',wait:'Checking in…',ok:'You are checked in',already:'Already checked in today',left:'Sessions left: {l} of {t}',unl:'Unlimited until {d}',exp:'Membership has ended',expSub:'Renew it at the front desk.',nf:'Number not found',nfSub:'Check the number or ask the front desk.',old:'QR code expired',oldSub:'Scan the code on the screen again.',bad:'Code not recognised',badSub:'Scan the gym QR code at the entrance.',net:'No connection',netSub:'Check the internet and scan again.',other:'Not my number'}};
+ ru:{frz:'Абонемент заморожен',frzSub:'Заморозка до {d}. Чтобы прийти раньше, попросите администратора снять её.',ask:'Ваш телефон',askSub:'Номер, который вы дали залу. Запомним его на этом телефоне.',go:'Отметиться',wait:'Отмечаем…',ok:'Вы отмечены',already:'Уже отмечены сегодня',left:'Осталось занятий: {l} из {t}',unl:'Безлимит до {d}',exp:'Абонемент закончился',expSub:'Продлите абонемент у администратора.',nf:'Номер не найден',nfSub:'Проверьте номер или подойдите к администратору.',old:'QR-код устарел',oldSub:'Отсканируйте код на экране ещё раз.',bad:'Код не распознан',badSub:'Отсканируйте QR-код зала на входе.',net:'Нет связи',netSub:'Проверьте интернет и отсканируйте ещё раз.',other:'Это не мой номер'},
+ kk:{frz:'Абонемент тоқтатылған',frzSub:'{d} дейін тоқтатылған. Ертерек келу үшін әкімшіден алып тастауды сұраңыз.',ask:'Телефоныңыз',askSub:'Залға берген нөміріңіз. Осы телефонда есте сақтаймыз.',go:'Белгілену',wait:'Белгілеп жатырмыз…',ok:'Белгілендіңіз',already:'Бүгін белгіленгенсіз',left:'Қалған жаттығу: {t} ішінен {l}',unl:'{d} дейін шексіз',exp:'Абонемент бітті',expSub:'Абонементті әкімшіден ұзартыңыз.',nf:'Нөмір табылмады',nfSub:'Нөмірді тексеріңіз немесе әкімшіге барыңыз.',old:'QR-код ескірді',oldSub:'Экрандағы кодты қайта сканерлеңіз.',bad:'Код танылмады',badSub:'Кірудегі зал QR-кодын сканерлеңіз.',net:'Байланыс жоқ',netSub:'Интернетті тексеріп, қайта сканерлеңіз.',other:'Бұл менің нөмірім емес'},
+ en:{frz:'Membership is frozen',frzSub:'Frozen until {d}. To come earlier, ask the front desk to unfreeze it.',ask:'Your phone',askSub:'The number you gave the gym. We will remember it on this phone.',go:'Check in',wait:'Checking in…',ok:'You are checked in',already:'Already checked in today',left:'Sessions left: {l} of {t}',unl:'Unlimited until {d}',exp:'Membership has ended',expSub:'Renew it at the front desk.',nf:'Number not found',nfSub:'Check the number or ask the front desk.',old:'QR code expired',oldSub:'Scan the code on the screen again.',bad:'Code not recognised',badSub:'Scan the gym QR code at the entrance.',net:'No connection',netSub:'Check the internet and scan again.',other:'Not my number'}};
 var tok=decodeURIComponent(location.hash.slice(1)), PK='abon:phone', state={k:'ask'}, $=function(i){return document.getElementById(i)};
 function tr(k,v){var s=T[abonLang()][k]||'';for(var a in v||{})s=s.split('{'+a+'}').join(v[a]);return s}
 function get(){try{return localStorage.getItem(PK)||''}catch(e){return ''}}
 function put(v){try{v?localStorage.setItem(PK,v):localStorage.removeItem(PK)}catch(e){}}
 function render(){var s=state,L=abonLang();
- $('gym').textContent=s.gym||'';$('f').hidden=s.k!=='ask';$('other').hidden=!(s.k==='ok'||s.k==='nf'||s.k==='exp');
+ $('gym').textContent=s.gym||'';$('f').hidden=s.k!=='ask';$('other').hidden=!(s.k==='ok'||s.k==='nf'||s.k==='exp'||s.k==='frz');
  $('other').textContent=tr('other');$('go').textContent=s.busy?tr('wait'):tr('go');$('go').disabled=!!s.busy;
- var icon={ask:'📱',ok:'✅',exp:'⛔',nf:'🔍',old:'⏱',bad:'⚠️',net:'📶'}[s.k];$('icon').textContent=icon;
+ var icon={ask:'📱',ok:'✅',exp:'⛔',frz:'❄️',nf:'🔍',old:'⏱',bad:'⚠️',net:'📶'}[s.k];$('icon').textContent=icon;
  if(s.k==='ask'){$('title').textContent=tr('ask');$('sub').textContent=tr('askSub')}
  else if(s.k==='ok'){$('title').textContent=(s.name?s.name+'\n':'')+tr(s.already?'already':'ok');
    $('sub').textContent=s.total?tr('left',{l:s.left,t:s.total}):s.ends?tr('unl',{d:new Date(s.ends+'T00:00:00').toLocaleDateString(L,{day:'numeric',month:'long'})}):''}
- else{$('title').textContent=tr(s.k);$('sub').textContent=tr(s.k+'Sub')}
+ else{$('title').textContent=tr(s.k);$('sub').textContent=tr(s.k+'Sub',{d:s.until?new Date(s.until+'T00:00:00').toLocaleDateString(L,{day:'numeric',month:'long'}):''})}
  $('title').style.whiteSpace='pre-line'}
 window.onAbonLang=render;
 function send(phone){state.busy=true;render();
@@ -52,8 +52,8 @@ function send(phone){state.busy=true;render();
  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){
    var g=r.gym||state.gym;
    if(r.ok){put(phone);state={k:'ok',gym:g,name:r.name,left:r.left,total:r.total,ends:r.ends,already:r.already}}
-   else{var w={EXPIRED:'exp',NOT_FOUND:'nf',OLD_QR:'old',BAD_QR:'bad',BAD_PHONE:'nf'}[r.why]||'bad';
-     if(w==='exp')put(phone);if(w==='nf')put('');state={k:w,gym:g}}
+   else{var w={EXPIRED:'exp',FROZEN:'frz',NOT_FOUND:'nf',OLD_QR:'old',BAD_QR:'bad',BAD_PHONE:'nf'}[r.why]||'bad';
+     if(w==='exp'||w==='frz')put(phone);if(w==='nf')put('');state={k:w,gym:g,until:r.until}}
    render()}).catch(function(){state={k:'net',gym:state.gym};render()})}
 $('f').onsubmit=function(e){e.preventDefault();var v=$('ph').value.trim();if(v.replace(/\D/g,'').length>=9)send(v)};
 $('other').onclick=function(){put('');state={k:'ask',gym:state.gym};render();$('ph').value='';$('ph').focus()};
